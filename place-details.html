@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Place Details</title>
+    <link rel="stylesheet" href="styless.css">
+</head>
+<body>
+<header>
+    <h1>🏖️ Place Details</h1>
+    <p><a href="index2.html">⬅ Back to Home</a></p>
+</header>
+
+<div id="details-container" class="container">
+    <!-- JS will fill content here -->
+</div>
+
+<script>
+const urlParams = new URLSearchParams(window.location.search);
+const place = urlParams.get('place');
+
+const placesData = {
+    "RKBeach": {
+        "image": "https://images.unsplash.com/photo-1601155463073-8c1f0b98f9a7",
+        "hotels":[
+            {"name":"Novotel","distance":"1 km","contact":"9876543210","stay":"₹3000/night"},
+            {"name":"Dolphin Hotel","distance":"2 km","contact":"9123456780","stay":"₹2500/night"}
+        ]
+    },
+    "RushikondaBeach":{
+        "image":"https://images.unsplash.com/photo-1617196037294-c3ef5312e5e2",
+        "hotels":[{"name":"Sea View Resort","distance":"500 m","contact":"9876543211","stay":"₹3500/night"}]
+    },
+    "YaradaBeach":{
+        "image":"https://images.unsplash.com/photo-1587496679742-cd9cc7fcbf3b",
+        "hotels":[{"name":"Blue Waters","distance":"1 km","contact":"9876543212","stay":"₹3000/night"}]
+    },
+    "Kailasagiri":{
+        "image":"https://images.unsplash.com/photo-1571805842440-168b0b95c5d5",
+        "hotels":[{"name":"Hilltop Stay","distance":"2 km","contact":"9876543213","stay":"₹4000/night"}]
+    },
+    "BorraCaves":{
+        "image":"https://c8.alamy.com/comp/2N9AHMJ/borra-caves-andrapradesh-india-2N9AHMJ.jpg",
+        "hotels":[{"name":"Cave Resort","distance":"3 km","contact":"9876543214","stay":"₹2500/night"}]
+    },
+    "AnanthagiriHills":{
+        "image":"https://assets.zeezest.com/images/PROD_Trekking%20in%20Ananthagiri%20Hills%20_1716897436536_thumb_800.jpeg",
+        "hotels":[{"name":"Hill View Stay","distance":"2 km","contact":"9876543215","stay":"₹3000/night"}]
+    },
+   
+
+    "SolangValley":{
+        "image":"https://media1.thrillophilia.com/filestore/yflt72cqagt3eytr7hs2poazvmgi_1575709709_shutterstock_752913262.jpg",
+        "hotels":[{"name":"Solang Stay","distance":"1 km","contact":"9876543217","stay":"₹4000/night"}]
+    },
+    "HidimbaTemple":{
+        "image":"https://discoverkullumanali.in/wp-content/uploads/2015/07/Hidimba-Devi-Temple-Manali-800x530.jpg",
+        "hotels":[{"name":"Temple Hotel","distance":"500 m","contact":"9876543218","stay":"₹3500/night"}]
+    },
+    "OotyLake":{
+        "image":"https://cdn.getyourguide.com/image/format=auto,fit=crop,gravity=auto,quality=60,width=1920,dpr=1/tour_img/1992ea4634294cafb51a4543a7ed05f2f292aa92c1e2a383e7d32cbfaf678368.jpg",
+        "hotels":[{"name":"Lake Resort","distance":"1 km","contact":"9876543219","stay":"₹3000/night"}]
+    },
+    "DoddabettaPeak":{
+        "image":"https://tse3.mm.bing.net/th/id/OIP.2d7f3_O4Z2AKg6Zdism9uQHaE7?rs=1&pid=ImgDetMain&o=7&rm=3",
+        "hotels":[{"name":"Peak Stay","distance":"2 km","contact":"9876543220","stay":"₹3500/night"}]
+    }
+};
+
+const container = document.getElementById("details-container");
+
+if(placesData[place]){
+    const placeInfo = placesData[place];
+
+    const img = document.createElement("img");
+    img.src = placeInfo.image;
+    img.style.width = "90%";
+    img.style.margin = "10px auto";
+    container.appendChild(img);
+
+    placeInfo.hotels.forEach(hotel => {
+        const div = document.createElement("div");
+        div.className = "hotel-card";
+        div.innerHTML = `<h3>Hotel: ${hotel.name}</h3>
+                         <p>Distance: ${hotel.distance}</p>
+                         <p>Contact: ${hotel.contact}</p>
+                         <p>Stay: ${hotel.stay}</p>`;
+        container.appendChild(div);
+    });
+}else{
+    container.innerHTML = "<p>No details available for this place.</p>";
+}
+</script>
