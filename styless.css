@@ -1,0 +1,121 @@
+body{
+font-family: Arial;
+margin:0;
+background:#eef7ff;
+}
+
+/* NAVBAR */
+nav{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:15px 40px;
+background:#0077b6;
+color:white;
+}
+
+nav ul{
+display:flex;
+list-style:none;
+gap:20px;
+margin:0;
+padding:0;
+}
+
+nav a{
+color:white;
+text-decoration:none;
+font-weight:bold;
+}
+
+/* HERO */
+.hero{
+text-align:center;
+padding:80px;
+background:linear-gradient(#0077b6,#00b4d8);
+color:white;
+}
+
+/* SECTION */
+section{
+padding:40px;
+text-align:center;
+}
+
+/* CARD CONTAINER (HOME PAGE) */
+.card-container{
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+gap:25px;
+max-width:1100px;
+margin:auto;
+}
+
+/* CONTAINER (FOR ARAKU / VIZAG / OOTY / MANALI PAGES) */
+.container{
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+gap:25px;
+max-width:1100px;
+margin:auto;
+padding:30px;
+}
+
+/* CARDS */
+.card{
+background:white;
+width:300px;
+padding:15px;
+border-radius:10px;
+box-shadow:0 4px 10px rgba(0,0,0,0.2);
+transition:0.3s;
+text-decoration:none;
+color:black;
+}
+
+.card:hover{
+transform:scale(1.05);
+}
+
+/* CARD IMAGE */
+.card img{
+width:100%;
+height:180px;
+object-fit:cover;
+border-radius:10px;
+}
+
+/* FORM */
+form{
+display:flex;
+flex-direction:column;
+width:300px;
+margin:auto;
+gap:10px;
+}
+
+input,textarea{
+padding:10px;
+border:1px solid gray;
+border-radius:5px;
+}
+
+button{
+padding:10px;
+background:#0077b6;
+color:white;
+border:none;
+border-radius:5px;
+cursor:pointer;
+}
+
+/* FOOTER */
+footer{
+background:#0077b6;
+color:white;
+text-align:center;
+padding:15px;
+margin-top:40px;
+}
